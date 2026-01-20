@@ -1,0 +1,34 @@
+<div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="card shadow border-0">
+            <div class="card-body">
+              <h2 class="card-title text-center mb-4">Task Manager</h2>
+              
+              <div class="input-group mb-4">
+                <input type="text" class="form-control" 
+                       placeholder="Cosa vuoi fare?" 
+                       [(ngModel)]="newTaskTitle"
+                       (keyup.enter)="addTask()">
+                <button class="btn btn-primary" type="button" 
+                        (click)="addTask()" [disabled]="!newTaskTitle.trim()">
+                  Aggiungi
+                </button>
+              </div>
+
+              <div class="list-group list-group-flush">
+                <app-task 
+                  *ngFor="let t of tasks" 
+                  [task]="t" 
+                  (delete)="handleDelete($event)">
+                </app-task>
+              </div>
+
+              <div *ngIf="tasks.length === 0" class="text-center text-muted mt-3">
+                <p>Nessun task in lista. Rilassati!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
